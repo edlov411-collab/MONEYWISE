@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>MONEYWISE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- LOGIN -->
+    <div id="login">
+      <div class="card">
+        <h1>MONEYWISE</h1>
+        <p style="text-align:center">Control inteligente de tus finanzas</p>
+        <input id="loginEmail" placeholder="Correo">
+        <input id="loginPass" type="password" placeholder="Contraseña">
+        <button onclick="login()">Iniciar sesión</button>
+        <button class="back" onclick="show('register')">Crear cuenta</button>
+      </div>
+    </div>
+
+    <!-- REGISTRO -->
+    <div id="register" class="hidden">
+      <div class="card">
+        <h2>Registro</h2>
+        <input id="regEmail" placeholder="Correo">
+        <input id="regPass" type="password" placeholder="Contraseña">
+        <input id="regConfirm" type="password" placeholder="Confirmar contraseña">
+        <button onclick="register()">Registrar</button>
+        <button class="back" onclick="show('login')">Regresar</button>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div id="home" class="hidden">
+      <div class="header">
+        <div class="balance" id="saldo">$0</div>
+        <small>Balance total</small>
+
+        <div class="totales">
+          <span id="txtIngresos">Ingresos: $0</span>
+          <span id="txtGastos">Gastos: $0</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <canvas id="chartHome"></canvas>
+      </div>
+
+      <div class="card">
+        <h3>Resumen</h3>
+        <p id="resumen"></p>
+      </div>
+    </div>
+
+    <!-- MOVIMIENTOS -->
+    <div id="movimientos" class="hidden">
+      <div class="card">
+        <h3>Movimientos</h3>
+        <div id="lista"></div>
+      </div>
+    </div>
+
+    <!-- AGREGAR -->
+    <div id="add" class="hidden">
+      <div class="card">
+        <h3>Nuevo movimiento</h3>
+        <select id="tipo">
+          <option>Ingreso</option>
+          <option>Gasto</option>
+        </select>
+        <select id="categoria">
+          <option>Ahorro</option>
+          <option>Alimentación</option>
+          <option>Servicios</option>
+          <option>Salud</option>
+          <option>Transporte</option>
+          <option>Entretenimiento</option>
+          <option>Otros</option>
+        </select>
+        <input id="monto" type="number" placeholder="Monto">
+        <input id="fecha" type="date">
+        <button onclick="agregar()">Guardar</button>
+      </div>
+    </div>
+
+    <!-- METAS -->
+    <div id="metas" class="hidden">
+      <div class="card">
+        <h3>Meta de ahorro</h3>
+        <input id="meta" type="number" placeholder="Monto objetivo">
+        <button onclick="guardarMeta()">Guardar meta</button>
+        <p id="metaTexto"></p>
+        <div class="progress">
+          <div id="metaBarra"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AJUSTES -->
+    <div id="ajustes" class="hidden">
+      <div class="card">
+        <h3>Ajustes</h3>
+        <button onclick="logout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="fab hidden" id="fab" onclick="nav('add')">+</div>
+
+    <div class="bottom-nav hidden" id="nav">
+      <button onclick="nav('home',this)" class="active">🏠<br>Inicio</button>
+      <button onclick="nav('movimientos',this)">📄<br>Mov</button>
+      <button onclick="nav('metas',this)">🎯<br>Meta</button>
+      <button onclick="nav('ajustes',this)">⚙️<br>Ajustes</button>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
