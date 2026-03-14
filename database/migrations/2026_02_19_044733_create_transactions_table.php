@@ -20,9 +20,7 @@ return new class extends Migration
               ->onDelete('cascade');
 
         // Relación con categoría
-        $table->foreignId('category_id')
-              ->constrained()
-              ->onDelete('cascade');
+       $table->unsignedBigInteger('category_id')->nullable();
 
         // Tipo de movimiento
         $table->enum('type', ['income', 'expense']);
